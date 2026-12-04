@@ -41,7 +41,7 @@ TalentoTech
 
 ## Caracteristicas
 Diseño resposivo (mobile first)
-Nevegacion al contenido de la página a traves de sections
+Navegacion al contenido de la página a traves de sections
 Formulario de contacto funcional Formspree integrado.
 Pagina de error.
 

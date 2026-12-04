@@ -1,4 +1,11 @@
+:root {
+    --imagen-fondo: url('../assets/images/fondo.jpg');
+    --color-texto-general: black;
+    --color-nav: black;
+    --fondo-nav: rgba(255, 255, 255, 0.96);
+}
 /* Elimina los márgenes predeterminados del navegador */
+
 * {
     box-sizing: border-box;
     -webkit-text-stroke: 0px white;
@@ -9,19 +16,75 @@ html {
 }
 
 
-/* Body */
+.modo-oscuro {
+    --imagen-fondo: url('../assets/images/fondooscuro.jpeg');
+    --color-texto-general: white;
+    --color-nav: white;
+    --fondo-nav: rgba(30, 30, 30, 0.96);
+}
+
+.boton-tema {
+     padding: 10px 15px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 16px;
+}
+
+.boton-hamburguesa {
+    display: none;
+    background: none;
+    border: none;
+    font-size: 1.5rem;
+    cursor: pointer;
+    color: var(--color-nav);
+}
+.navegacion::before {
+    opacity: 0;
+    transition: opacity 1.5s ease;
+    pointer-events: none;
+}
+
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+
+    background-image: url('../assets/images/fondooscuro.jpeg');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+
+    opacity: 0;
+    transition: opacity 0.5s ease;
+    pointer-events: none;
+}
+
+body.modo-oscuro::before {
+    opacity: 1;
+}
+
 body {
     font-family: "Saira Stencil", sans-serif;
     font-weight: 400;
+    color: var(--color-texto-general);
     font-size: large;
     font-style: normal;
-    background-image: url('../assets/images/fondo.jpg');
+    background-image: var(--imagen-fondo);
     background-size: cover;
     background-position: center;
     background-repeat: no-repeat;
     min-height: 100vh;
     margin: 0;
     background-attachment: fixed;
+    transition: 
+        color 1.5s ease,
+        background-color 1.5s ease;
+
+    position: relative;
+    isolation: isolate;
+    
 }
 
 main {
@@ -34,8 +97,8 @@ main {
     box-sizing: border-box;
 }
 
-/* Cabecera */
 .cabecera {
+    position: relative;
     display: flex;
     justify-content: space-between;
     align-items: center;
@@ -58,6 +121,13 @@ main {
     /* Equivale al 8% de la altura total de la pantalla */
     width: auto;
     display: block;
+}
+
+.cabecera-acciones {
+    order: 4;
+    display: flex;
+    align-items: center;
+    gap: 10px;
 }
 
 .busqueda {
@@ -100,7 +170,7 @@ main {
 
 .navegacion a {
     text-decoration: none;
-    color: #000;
+    color: var(--color-nav);
     font-size: 1.1rem;
     font-weight: bold;
 }
@@ -119,13 +189,19 @@ main {
     }
 
     .cabecera {
+        position: sticky; /* Mantiene toda la barra fija arriba al hacer scroll */
+        top: 0;           /* Pega la cabecera al borde superior de la pantalla */
+        z-index: 1000;    /* Asegura que quede por encima de videos, tarjetas y textos */
+        background-color: var(--fondo-nav); /* Evita que el contenido se vea transparente detrás */
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15); /* Sombra sutil para separarla del contenido */
         display: flex;
         flex-wrap: wrap;
         /* Permite que la busqueda baje a la siguiente fila */
         justify-content: space-between;
         align-items: center;
+        gap: 12px;
         padding: 10px 15px;
-        height: auto;
+        height: auto
     }
 
     .cabecera-logo {
@@ -138,21 +214,32 @@ main {
         width: auto;
     }
 
-    .navegacion {
-        order: 2;
-        display: flex;
-        flex-direction: row;
-        flex-wrap: wrap;
-        justify-content: flex-end;
-        align-items: center;
-        gap: 8px;
-        flex: 1 1 0;
-        min-width: 0;
-        margin-left: 0;
+    .cabecera-acciones {
+        order: 2; /* Fila 1 - Derecha (Tema, Música y Hamburguesa) */
+        margin-left: auto;
     }
 
-    .navegacion a {
-        font-size: 0.75rem;
+.boton-hamburguesa {
+        display: block; /* Visible en móvil */
+    }
+
+    .navegacion {
+        display: none;
+        flex-direction: column;
+        align-items: center;
+        gap: 18px;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        width: 100%;
+        background-color: var(--fondo-nav);
+        padding: 1.5rem;
+        box-shadow: 0 4px 10px rgba(0, 0, 0, 0.25);
+        z-index: 1000;
+    }
+
+    .navegacion.activo {
+        display: flex;
     }
 
     .busqueda {
@@ -177,18 +264,19 @@ main {
         padding: 10px 15px;
         height: auto;
     }
+
     .contenedor-resenas {
-        grid-template-columns: repeat(
-            auto-fit,
-            minmax(min(100%, 260px), 1fr)
-        );
+        grid-template-columns: repeat(auto-fit,
+                minmax(min(100%, 260px), 1fr));
     }
-    
+
     .formulario-contacto {
-    width: 100%;
-    max-width: none;
-    margin: 0;
+        width: 100%;
+        max-width: none;
+        margin: 0;
     }
+
+    
 }
 
 .parte-superior {
@@ -278,11 +366,11 @@ main {
     gap: 20px;
     justify-content: center;
     padding: 16px;
-   
+
 }
 
 .tarjeta {
-    flex: 0 0 360px; 
+    flex: 0 0 360px;
     max-width: 400px;
     background-color: white;
     color: black;
@@ -293,10 +381,10 @@ main {
 
 .tarjeta img {
     width: 100%;
-  height: 360px;
-  object-fit: cover;
-  object-position: center;
-  border-radius: 8px;
+    height: 360px;
+    object-fit: cover;
+    object-position: center;
+    border-radius: 8px;
 }
 
 
